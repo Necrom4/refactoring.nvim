@@ -213,6 +213,7 @@ local get_type = {
         function(t)
           local text = ts.get_node_text(t, opts.source)
           if t:type() ~= "self_parameter" then return text end
+          if text == "self" then return "Self" end
           if text == "&self" then return "&Self" end
           if text == "mut self" then return "Self" end
           if text == "&mut self" then return "&mut Self" end

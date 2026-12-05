@@ -199,4 +199,11 @@ T["rust"]["comparison operator"] = function()
   validate(lines, { 2, 8 }, expected_lines)
 end
 
+T["rust"]["plain self parameter"] = function()
+  local lines = read_file "./tests/files/inline_var_plain_self_before.rs"
+  local expected_lines = read_file "./tests/files/inline_var_plain_self_after.rs"
+  child.cmd "edit tests/files/rust_project/src/main.rs"
+  validate(lines, { 8, 8 }, expected_lines)
+end
+
 return T
